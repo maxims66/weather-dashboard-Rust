@@ -1,4 +1,4 @@
-use crate::error::WeatherResult;
+use crate::{error::WeatherResult, weather_code};
 use eframe::egui;
 
 #[derive(Default)]
@@ -18,6 +18,45 @@ impl eframe::App for WeatherApp {
             });
 
             ui.label(format!("You entered: {}", self.city_input));
+
+            let codes = [
+                0,
+                1,
+                2,
+                3,
+                45,
+                48,
+                51,
+                53,
+                55,
+                56,
+                57,
+                61,
+                63,
+                65,
+                66,
+                67,
+                71,
+                73,
+                75,
+                77,
+                80,
+                81,
+                82,
+                85,
+                86,
+                95,
+                96,
+                99,
+                u16::MAX,
+            ];
+
+            for code in codes {
+                ui.horizontal(|ui| {
+                    ui.label(weather_code::WeatherCondition::from_code(code).icon());
+                    ui.label(weather_code::WeatherCondition::from_code(code).description());
+                });
+            }
         });
     }
 }

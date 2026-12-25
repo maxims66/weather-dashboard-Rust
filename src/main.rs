@@ -1,7 +1,9 @@
 mod api;
 mod app;
+mod aqi;
 mod error;
 mod models;
+mod weather_code;
 
 use std::process::ExitCode;
 
