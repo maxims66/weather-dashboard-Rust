@@ -19,4 +19,13 @@ pub enum WeatherError {
 
     #[error("Empty request\nReason: {reason}")]
     EmptyRequest { reason: &'static str },
+
+    #[error("Could not access the application file: {0}")]
+    Io(#[from] std::io::Error),
+
+    #[error("The favorites file is invalid: {0}")]
+    Json(#[from] serde_json::Error),
+
+    #[error("No data directory is available on this system")]
+    NoDataDirectory,
 }
