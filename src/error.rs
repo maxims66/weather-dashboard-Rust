@@ -28,4 +28,7 @@ pub enum WeatherError {
 
     #[error("No data directory is available on this system")]
     NoDataDirectory,
+
+    #[error("Could not start the worker thread: {reason}")]
+    Thread { reason: String },
 }

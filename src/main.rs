@@ -3,8 +3,10 @@ mod app;
 mod aqi;
 mod error;
 mod models;
+mod state;
 mod storage;
 mod weather_code;
+mod worker;
 
 use std::process::ExitCode;
 
